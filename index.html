@@ -26,7 +26,7 @@ input:not([type=radio]):not([type=checkbox]),textarea,select{width:100%;font:16p
 </style></head><body>
 <style>.top{background:var(--navy);color:#fff}.top .in{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:end}.top p{max-width:56ch;margin-top:12px;color:#dfe2ff}.top a{display:inline-block;margin-top:14px;padding:8px 0;color:#fff;font-weight:600}.demo{background:#ffd54a;color:#231c00;padding:10px max(5vw,16px);font-size:14px}</style>
 <div class="demo np" id="demo" hidden><b>Sinov rejimi.</b> Javoblar faqat shu telefonda saqlanadi. Hammadan javob yig‘ish uchun Google jadvalga ulash kerak.</div>
-<header class="band top"><div class="in"><div><h1 id="ttl">Talabalar so‘rovnomasi</h1><p id="intro"></p><a class="np" href="#qr">QR kod</a></div></div></header>
+<header class="band top"><div class="in"><div><h1 id="ttl">Talabalar so‘rovnomasi</h1><p id="intro"></p></div></div></header>
 
 <style>#anketa{background:var(--soft)}#anketa .in{max-width:760px}.q{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:18px;margin:0 0 16px}fieldset.q legend{float:left;width:100%;font-weight:600;font-size:17px;line-height:1.4;margin-bottom:12px;padding:0}fieldset.q legend+*{clear:both}.q.bad{border:2px solid var(--neg)}
 .o{display:flex;gap:12px;align-items:center;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:8px;margin-top:10px;cursor:pointer}.o input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--act)}.o:has(:checked){border-color:var(--act);box-shadow:inset 0 0 0 1px var(--act);font-weight:600}
@@ -40,12 +40,12 @@ input:not([type=radio]):not([type=checkbox]),textarea,select{width:100%;font:16p
 
 
 <style>#qr .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px;align-items:center}#qimg{display:block;width:100%;max-width:380px;margin:auto;border:1px solid var(--line);border-radius:10px}#qr label{display:block;font-weight:500;margin:16px 0}#qr label input{margin-top:5px}#qr .btn{display:inline-flex;align-items:center;text-decoration:none}</style>
-<section class="band np" id="qr"><div class="in"><div><h2>QR kod</h2><p style="margin-top:10px">Telefon kamerasi bilan skanerlansa, shu so‘rovnoma ochiladi.</p><label>Sayt havolasi<input id="qurl" type="url" inputmode="url" placeholder="https://…" autocomplete="off"></label><p class="err" id="qmsg" role="status"></p><div class="row"><a class="btn" id="qdl" download="sorovnoma-qr.png" hidden>Rasmni yuklab olish</a><button id="qcp">Havolani nusxalash</button></div><p class="mut" style="margin-top:12px">Yuklanmasa, rasmni bosib turing va galereyaga saqlang.</p></div><img id="qimg" alt="So‘rovnoma havolasining QR kodi" hidden></div></section>
+
 
 <style>#admin{background:var(--soft)}#admin label{display:block;font-weight:500;font-size:15px;margin-top:14px}#admin label input,#admin label textarea,#admin label select{margin-top:5px}#admin label.c{display:flex;gap:10px;align-items:center;min-height:44px}#admin label.c input{width:20px;height:20px;margin:0}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 18px}.eq{margin-top:16px}.eq .row{margin-top:14px}.cm{border-top:1px solid var(--line);padding:12px 0;overflow-wrap:anywhere;white-space:pre-wrap}#admin h3{margin-top:30px;font-size:20px}footer{background:var(--navy);color:#fff}footer .in{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}.save{position:sticky;bottom:0;background:var(--soft);padding:12px 0;margin-top:18px}</style>
 <section class="band" id="admin" hidden><div class="in"><h2 class="np">Admin bo‘limi</h2>
-<form class="np" id="login" style="max-width:420px"><label>Parol<input id="pw" type="password" autocomplete="current-password"></label><p class="err" id="lerr" role="alert"></p><button class="go" style="margin-top:12px">Kirish</button></form><div class="np" id="panel" hidden></div></div><section class="band" id="natija" hidden><div class="in"><div class="hd"><div><h2>So‘rovnoma natijalari</h2><p class="mut" id="upd"></p></div><div class="row np"><button id="ref">Yangilash</button><button id="prt" hidden>PDF / chop etish</button></div></div><div class="seg np" id="seg" hidden><button id="s1">Namuna: 1891 javob</button><button id="s0">Mening sinov javoblarim</button></div><div id="res"></div></div></section></section></main>
-<footer class="band"><div class="in"><span>Har bir qurilmadan bir marta javob beriladi.</span></div></footer>
+<form class="np" id="login" style="max-width:420px"><label>Parol<input id="pw" type="password" autocomplete="current-password"></label><p class="err" id="lerr" role="alert"></p><button class="go" style="margin-top:12px">Kirish</button></form><nav class="row np" id="adminnav" hidden aria-label="Admin bo‘limi"><a href="#qr">QR kodni ulashish</a><a href="#natija">Natijalarni ko‘rish</a></nav><div class="np" id="panel" hidden></div></div><section class="band" id="natija" hidden><div class="in"><div class="hd"><div><h2>So‘rovnoma natijalari</h2><p class="mut" id="upd"></p></div><div class="row np"><button id="ref">Yangilash</button><button id="prt" hidden>PDF / chop etish</button></div></div><div class="seg np" id="seg" hidden><button id="s1">Namuna: 1891 javob</button><button id="s0">Mening sinov javoblarim</button></div><div id="res"></div></div></section><section class="band np" id="qr" hidden><div class="in"><div><h2>QR kod</h2><p style="margin-top:10px">Telefon kamerasi bilan skanerlansa, shu so‘rovnoma ochiladi.</p><label>Oddiy so‘rovnoma havolasi<input id="qurl" type="url" readonly></label><p class="err" id="qmsg" role="status"></p><div class="row"><button type="button" class="go" id="qshare">QR kodni ulashish</button><a class="btn" id="qdl" download="sorovnoma-qr.png" hidden>Rasmni yuklab olish</a><button id="qcp">Havolani nusxalash</button></div><p class="mut" style="margin-top:12px">Ulashish ishlamasa, QR rasmini yuklab olib yuboring.</p></div><img id="qimg" alt="So‘rovnoma havolasining QR kodi" hidden></div></section></section></main>
+
 <script>{
 /* QR generator: QRCode for JavaScript, (c) 2009 Kazuhiko Arase, MIT */
 const QRC=(()=>{const M={'QR8bitByte':function(module,exports,require){var QRMode = require('./QRMode');
@@ -1365,7 +1365,7 @@ function opened(j){
     ans=LS.get('draft',{});step=0;view=0;$('qurl').value=surveyURL(activeSurvey);
   }
   surveyList=j.surveys||[];cfg=j.config;data=j.data;comments=j.comments||[];ed=clone(cfg);ed.showResults=false;
-  authenticated=true;$('login').hidden=true;$('panel').hidden=false;head();results();form();panel();
+  authenticated=true;$('adminnav').hidden=false;$('qr').hidden=false;$('login').hidden=true;$('panel').hidden=false;head();results();form();panel();
 }
 const managerMarkup=()=>demo?'':`<h3>Mening so‘rovnomalarim</h3>
   <div class="two"><label>So‘rovnomani tanlang<select id="survey_pick">${surveyList.map(x=>`<option value="${esc(x.id)}" ${x.id===activeSurvey?'selected':''}>${esc(x.title)} · ${x.open?'ochiq':'yopiq'}</option>`).join('')}</select></label>
@@ -1386,7 +1386,7 @@ function bindManager(){
   make.onclick=()=>{const title=$('survey_newname').value.trim();if(!title){status.textContent='Yangi so‘rovnoma nomini yozing.';return}run('create',{pass,title})};
 }
 function panel(msg=''){
-  $('panel').innerHTML=managerMarkup()+`<div class="two"><label>Sarlavha<input id="e_title" value="${esc(ed.title)}"></label><label>Jami talabalar soni (qatnashish foizi uchun)<input id="e_total" type="number" min="0" inputmode="numeric" value="${+ed.total||''}"></label></div><label>Kirish matni<textarea id="e_intro" rows="2">${esc(ed.intro)}</textarea></label><label class="c"><input type="checkbox" id="e_open" ${ed.open?'checked':''}>Javob qabul qilish ochiq</label><p class="mut">Natijalarni faqat Admin ko‘radi. <a href="#natija">Natijalarni ko‘rish</a></p>
+  $('panel').innerHTML=managerMarkup()+`<div class="two"><label>Sarlavha<input id="e_title" value="${esc(ed.title)}"></label><label>Jami talabalar soni (qatnashish foizi uchun)<input id="e_total" type="number" min="0" inputmode="numeric" value="${+ed.total||''}"></label></div><label>Kirish matni<textarea id="e_intro" rows="2">${esc(ed.intro)}</textarea></label><label class="c"><input type="checkbox" id="e_open" ${ed.open?'checked':''}>Javob qabul qilish ochiq</label>
   <h3>Savollar</h3>${data&&data.n?'<p class="mut">Eski javoblar jadvalda saqlanadi. O‘zgargan variantlar avtomatik yangi variantga o‘tkazilmaydi.</p>':''}${ed.questions.map((q,i)=>`<div class="q eq" data-i="${i}"><label style="margin-top:0">${i+1}-savol<textarea id="q_t${i}" data-f="text" rows="2">${esc(q.text)}</textarea></label><div class="two"><label>Turi<select id="q_y${i}" data-f="type">${[['baho','Baholash (yaxshidan yomonga)'],['tanlov','Oddiy tanlov'],['matn','Yozma javob']].map(([v,t])=>`<option value="${v}" ${q.type===v?'selected':''}>${t}</option>`).join('')}</select></label><label>Grafikdagi qisqa nomi<input id="q_s${i}" data-f="short" value="${esc(q.short)}"></label></div>${q.type==='matn'?'':`<label>Variantlar (har qatorda bittadan)<textarea id="q_o${i}" data-f="options" rows="${Math.max(3,q.options.length)}">${esc(q.options.join('\n'))}</textarea></label>`}<label class="c"><input type="checkbox" id="q_r${i}" data-f="required" ${q.required?'checked':''}>Majburiy savol</label><div class="row"><button data-a="up" ${i?'':'disabled'}>Yuqoriga</button><button data-a="dn" ${i<ed.questions.length-1?'':'disabled'}>Pastga</button><button class="red" data-a="rm">O‘chirish</button></div></div>`).join('')}
   <button id="add" style="margin-top:16px">Savol qo‘shish</button><div class="save row"><button class="go" id="save">Saqlash</button><span id="smsg" role="status">${esc(msg)}</span></div>
   <h3>Yozma fikrlar (${comments.length})</h3>${comments.length?comments.slice(0,500).map(c=>`<div class="cm"><span class="mut">${esc(new Date(c.t).toLocaleString('ru'))}</span>\n${esc(c.text)}</div>`).join(''):'<p class="mut">Hali yozma fikr yo‘q.</p>'}
@@ -1403,7 +1403,9 @@ async function save(){const s=$('smsg');for(const q of ed.questions){q.text=q.te
 /* ---- QR kod ---- */
 const live=window.self===window.top&&/^https?:$/.test(location.protocol);
 function qr(){
-  const u=$('qurl').value.trim(),im=$('qimg'),a=$('qdl');im.hidden=a.hidden=true;$('qcp').disabled=true;
+  if(!adminEntry||!authenticated)return;
+  $('qurl').value=surveyURL(activeSurvey);
+  const u=$('qurl').value,im=$('qimg'),a=$('qdl');im.hidden=a.hidden=true;$('qcp').disabled=$('qshare').disabled=true;
   let h;try{const x=new URL(u);if(!/^https?:$/.test(x.protocol)||!x.hostname.includes('.'))throw 0;h=x.href}catch{$('qmsg').textContent=u?'Havola to‘liq emas: https:// bilan boshlansin.':'Saytingiz havolasini yozing, QR kod shu yerda chiqadi.';return}
   let q;try{q=new QRC(-1,0);q.addData(h);q.make()}catch{$('qmsg').textContent='Havola juda uzun.';return}
   $('qmsg').textContent=demo&&live?'Diqqat: sayt hali Google jadvalga ulanmagan, javoblar yig‘ilmaydi.':'';
@@ -1416,9 +1418,21 @@ function qr(){
   g.textAlign='center';g.fillStyle='#fff';g.font='700 76px '+F;T.forEach((t,i)=>g.fillText(t,W/2,125+i*90));
   g.fillStyle='#000';const x0=(W-S)/2;for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(q.isDark(i,j))g.fillRect(x0+j*s,y+i*s,s,s);
   const b=y+S+s*4;g.fillStyle='#12163a';g.font='600 46px '+F;g.fillText('Kamerani tuting va javob bering',W/2,b+40);g.font='500 34px '+F;U.forEach((t,i)=>g.fillText(t,W/2,b+105+i*46));
-  im.src=a.href=c.toDataURL('image/png');im.hidden=false;a.hidden=!live;$('qcp').disabled=false}
-$('qurl').value=live?surveyURL(activeSurvey):LS.get('url','');
-$('qurl').oninput=()=>{LS.set('url',$('qurl').value.trim());qr()};
+  im.src=a.href=c.toDataURL('image/png');im.hidden=false;a.hidden=!live;$('qcp').disabled=$('qshare').disabled=false}
+$('qshare').onclick=async()=>{
+  if(!authenticated)return;
+  const encoded=$('qimg').getAttribute('src')||'';
+  if(!encoded.startsWith('data:image/png;base64,'))return;
+  try{
+    const bin=atob(encoded.slice(encoded.indexOf(',')+1));
+    const file=new File([Uint8Array.from(bin,c=>c.charCodeAt(0))],'sorovnoma-qr.png',{type:'image/png'});
+    if(navigator.canShare?.({files:[file]})&&navigator.share){
+      await navigator.share({files:[file],title:cfg.title});return;
+    }
+  }catch(e){if(e.name==='AbortError')return;}
+  $('qdl').click();
+  $('qmsg').textContent='QR rasmi yuklab olindi. Uni telefoningizdan yuborishingiz mumkin.';
+};
 $('qcp').onclick=async()=>{const b=$('qcp');try{await navigator.clipboard.writeText($('qurl').value.trim());b.textContent='Nusxalandi'}catch{$('qurl').select();b.textContent='Havolani belgilab nusxalang'}setTimeout(()=>b.textContent='Havolani nusxalash',2500)};
 document.fonts?.ready.then(qr);
 
