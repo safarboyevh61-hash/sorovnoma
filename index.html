@@ -45,7 +45,7 @@ input:not([type=radio]):not([type=checkbox]),textarea,select{width:100%;font:16p
 <style>#admin{background:var(--soft)}#admin label{display:block;font-weight:500;font-size:15px;margin-top:14px}#admin label input,#admin label textarea,#admin label select{margin-top:5px}#admin label.c{display:flex;gap:10px;align-items:center;min-height:44px}#admin label.c input{width:20px;height:20px;margin:0}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 18px}.eq{margin-top:16px}.eq .row{margin-top:14px}.cm{border-top:1px solid var(--line);padding:12px 0;overflow-wrap:anywhere;white-space:pre-wrap}#admin h3{margin-top:30px;font-size:20px}footer{background:var(--navy);color:#fff}footer .in{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}.save{position:sticky;bottom:0;background:var(--soft);padding:12px 0;margin-top:18px}</style>
 <section class="band np" id="admin" hidden><div class="in"><h2>Admin bo‘limi</h2>
 <form id="login" style="max-width:420px"><label>Parol<input id="pw" type="password" autocomplete="current-password"></label><p class="err" id="lerr" role="alert"></p><button class="go" style="margin-top:12px">Kirish</button></form><div id="panel" hidden></div></div></section></main>
-<footer class="band"><div class="in"><span>Har bir qurilmadan bir marta javob beriladi.</span><button id="adm">Admin</button></div></footer>
+<footer class="band"><div class="in"><span>Har bir qurilmadan bir marta javob beriladi.</span></div></footer>
 <script>{
 /* QR generator: QRCode for JavaScript, (c) 2009 Kazuhiko Arase, MIT */
 const QRC=(()=>{const M={'QR8bitByte':function(module,exports,require){var QRMode = require('./QRMode');
@@ -1287,6 +1287,7 @@ module.exports = QRCode;
 const DEF={"title": "Talabalar so‘rovnomasi", "intro": "Ta’lim sifati, sharoitlar va talabalik hayoti haqida fikringizni bildiring. Ismingiz so‘ralmaydi.", "total": 0, "open": true, "showResults": true, "questions": [{"id": "q1", "type": "baho", "short": "Darslar tushunarli va qiziqarli", "text": "Darslar siz uchun tushunarli va qiziqarli o‘tiladimi?", "options": ["Ha, doimo", "Ba’zida", "Yo‘q"], "required": true}, {"id": "q2", "type": "baho", "short": "Baholash adolatli va shaffof", "text": "Baholash jarayoni adolatli va shaffof deb hisoblaysizmi?", "options": ["Ha", "Qisman", "Yo‘q"], "required": true}, {"id": "q3", "type": "baho", "short": "Sinfxona, laboratoriya, jihozlar", "text": "Sinfxonalar, laboratoriyalar va texnik jihozlar sizni qoniqtiradimi?", "options": ["To‘liq qoniqtiradi", "Qisman", "Umuman qoniqtirmaydi"], "required": true}, {"id": "q4", "type": "baho", "short": "Kutubxona, elektron baza, internet", "text": "Kutubxona, elektron baza va internet resurslariga kirish imkoniyati qanday?", "options": ["Erkin va yetarli", "Cheklangan", "Mavjud emas"], "required": true}, {"id": "q5", "type": "baho", "short": "Zamonaviy va interaktiv usullar", "text": "Professor-o‘qituvchilar dars jarayonida zamonaviy texnologiyalar va interaktiv usullardan yetarli darajada foydalanadimi?", "options": ["Ha", "Qisman", "Yo‘q"], "required": true}, {"id": "q6", "type": "baho", "short": "Amaliyotning foydaliligi", "text": "Amaliyot (praktika) jarayonlari sizning kasbiy tayyorgarligingizga foydali deb hisoblaysizmi?", "options": ["Ha", "Qisman", "Yo‘q"], "required": true}, {"id": "q7", "type": "baho", "short": "Rahbariyat e’tibori", "text": "Talabalar fikr va takliflariga fakultet yoki universitet rahbariyati tomonidan e’tibor beriladimi?", "options": ["Ha", "Ba’zida", "Yo‘q"], "required": true}, {"id": "q8", "type": "baho", "short": "Maslahat va qo‘llab-quvvatlash", "text": "Universitetdagi maslahat va qo‘llab-quvvatlash xizmatlari (dekanat, psixolog, registrator ofis markazlari va boshqalar) faoliyatidan qoniqasizmi?", "options": ["Ha", "Qisman", "Yo‘q"], "required": true}, {"id": "q9", "type": "baho", "short": "To‘garak, sport, madaniy tadbir", "text": "Talabalar uchun tashkillashtirilgan to‘garaklar, sport musobaqalari va madaniy tadbirlar yetarli deb hisoblaysizmi?", "options": ["Ha", "Qisman", "Yo‘q"], "required": true}, {"id": "q10", "type": "matn", "short": "Takliflar", "text": "Sizningcha, universitetda ta’lim sifatini oshirish uchun nimalar qilish kerak deb o‘ylaysiz? (Fikringizni yozing)", "options": [], "required": false}]};
 const SAMPLE={n:1891,counts:{q1:[1280,596,15],q2:[1287,532,72],q3:[963,817,111],q4:[1615,243,33],q5:[1296,531,64],q6:[1571,261,59],q7:[1402,417,72],q8:[1412,422,57],q9:[1413,400,78]},texts:{q10:1356}};
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const adminEntry=new URL(location.href).searchParams.get('boshqaruv')==='1';
 let activeSurvey=new URL(location.href).searchParams.get('s')||'asosiy', surveyList=[];
 const surveyURL=id=>{const u=new URL(location.href);u.pathname=u.pathname.replace(/index\.html$/,'');u.search='';u.hash='';if(id!=='asosiy')u.searchParams.set('s',id);return u.href};
 const lsKey=k=>'sv_'+(activeSurvey==='asosiy'?'':activeSurvey+'_')+k;
@@ -1354,12 +1355,12 @@ async function refresh(){const b=$('ref');b.disabled=true;b.textContent='Yuklanm
 $('ref').onclick=refresh;if(window.self===window.top){$('prt').hidden=false;$('prt').onclick=()=>print()}
 
 /* ---- admin ---- */
-$('adm').onclick=async()=>{$('admin').hidden=false;if(demo)await enter('');$('admin').scrollIntoView()};
-$('login').onsubmit=e=>{e.preventDefault();enter($('pw').value)};
+if(adminEntry){$('admin').hidden=false;requestAnimationFrame(()=>$('admin').scrollIntoView({block:'start'}));}
+$('login').onsubmit=e=>{e.preventDefault();if(adminEntry)enter($('pw').value)};
 async function enter(p){$('lerr').textContent='';try{const j=await api('admin',{pass:p});pass=p;$('pw').value='';opened(j)}catch(e){$('lerr').textContent=e.message}}
 function opened(j){
   if(j.survey&&j.survey!==activeSurvey){
-    activeSurvey=j.survey;history.replaceState(null,'',surveyURL(activeSurvey));
+    activeSurvey=j.survey;const target=new URL(surveyURL(activeSurvey));if(adminEntry)target.searchParams.set('boshqaruv','1');history.replaceState(null,'',target.href);
     ans=LS.get('draft',{});step=0;view=0;$('qurl').value=surveyURL(activeSurvey);
   }
   surveyList=j.surveys||[];cfg=j.config;data=j.data;comments=j.comments||[];ed=clone(cfg);
