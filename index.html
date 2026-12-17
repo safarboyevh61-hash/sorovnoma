@@ -44,8 +44,150 @@ input:not([type=radio]):not([type=checkbox]),textarea,select{width:100%;font:16p
 
 <style>#admin{background:var(--soft)}#admin label{display:block;font-weight:500;font-size:15px;margin-top:14px}#admin label input,#admin label textarea,#admin label select{margin-top:5px}#admin label.c{display:flex;gap:10px;align-items:center;min-height:44px}#admin label.c input{width:20px;height:20px;margin:0}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 18px}.eq{margin-top:16px}.eq .row{margin-top:14px}.cm{border-top:1px solid var(--line);padding:12px 0;overflow-wrap:anywhere;white-space:pre-wrap}#admin h3{margin-top:30px;font-size:20px}footer{background:var(--navy);color:#fff}footer .in{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}.save{position:sticky;bottom:0;background:var(--soft);padding:12px 0;margin-top:18px}</style>
 <section class="band" id="admin" hidden><div class="in"><h2 class="np">Admin bo‘limi</h2>
-<form class="np" id="login" style="max-width:420px"><label>Parol<input id="pw" type="password" autocomplete="current-password"></label><p class="err" id="lerr" role="alert"></p><button class="go" style="margin-top:12px">Kirish</button></form><nav class="row np" id="adminnav" hidden aria-label="Admin bo‘limi"><a href="#qr">QR kodni ulashish</a><a href="#natija">Natijalarni ko‘rish</a></nav><div class="np" id="panel" hidden></div></div><section class="band" id="natija" hidden><div class="in"><div class="hd"><div><h2>So‘rovnoma natijalari</h2><p class="mut" id="upd"></p></div><div class="row np"><button id="ref">Yangilash</button><button id="prt" hidden>PDF / chop etish</button></div></div><div class="seg np" id="seg" hidden><button id="s1">Namuna: 1891 javob</button><button id="s0">Mening sinov javoblarim</button></div><div id="res"></div></div></section><section class="band np" id="qr" hidden><div class="in"><div><h2>QR kod</h2><p style="margin-top:10px">Telefon kamerasi bilan skanerlansa, shu so‘rovnoma ochiladi.</p><label>Oddiy so‘rovnoma havolasi<input id="qurl" type="url" readonly></label><p class="err" id="qmsg" role="status"></p><div class="row"><button type="button" class="go" id="qshare">QR kodni ulashish</button><a class="btn" id="qdl" download="sorovnoma-qr.png" hidden>Rasmni yuklab olish</a><button id="qcp">Havolani nusxalash</button></div><p class="mut" style="margin-top:12px">Ulashish ishlamasa, QR rasmini yuklab olib yuboring.</p></div><img id="qimg" alt="So‘rovnoma havolasining QR kodi" hidden></div></section></section></main>
+<form class="np" id="login" style="max-width:420px"><label>Parol<input id="pw" type="password" autocomplete="current-password"></label><p class="err" id="lerr" role="alert"></p><button class="go" style="margin-top:12px">Kirish</button></form><nav class="row np" id="adminnav" hidden aria-label="Admin bo‘limi"><a href="#qr">QR kodni ulashish</a><a href="#natija">Natijalarni ko‘rish</a></nav><div class="np" id="panel" hidden></div></div><section class="band" id="natija" hidden><div class="in"><div class="hd"><div><h2>So‘rovnoma natijalari</h2><p class="mut" id="upd"></p></div><div class="row np"><button id="ref">Yangilash</button><button id="prt" hidden>PDF / chop etish</button></div></div><div class="seg np" id="seg" hidden><button id="s1">Namuna: 1891 javob</button><button id="s0">Mening sinov javoblarim</button></div><div class="row np" id="reportTools" hidden><button type="button" class="go" id="reportDownload">PDF yuklab olish</button><button type="button" id="reportShare">PDF ulashish</button></div><p class="mut np" id="reportStatus" role="status"></p><div id="reportPreview"></div><details class="np"><summary>Javoblar bo‘yicha alohida grafiklar</summary><div id="res"></div></details></div></section><section class="band np" id="qr" hidden><div class="in"><div><h2>QR kod</h2><p style="margin-top:10px">Telefon kamerasi bilan skanerlansa, shu so‘rovnoma ochiladi.</p><label>Oddiy so‘rovnoma havolasi<input id="qurl" type="url" readonly></label><p class="err" id="qmsg" role="status"></p><div class="row"><button type="button" class="go" id="qshare">QR kodni ulashish</button><a class="btn" id="qdl" download="sorovnoma-qr.png" hidden>Rasmni yuklab olish</a><button id="qcp">Havolani nusxalash</button></div><p class="mut" style="margin-top:12px">Ulashish ishlamasa, QR rasmini yuklab olib yuboring.</p></div><img id="qimg" alt="So‘rovnoma havolasining QR kodi" hidden></div></section></section></main>
 
+<style>
+.report{background:#fff;border:1px solid var(--line);border-radius:12px;padding:clamp(14px,3vw,30px);margin:20px 0;color:#141b32}.report h3{font-size:clamp(20px,4vw,28px);line-height:1.25}.report h4{font-size:20px;margin:22px 0 7px}.report h5{font-size:16px;margin:14px 0 4px}.report p{margin:7px 0;line-height:1.6}.report .rscroll{overflow:auto;margin:12px 0}.report table{width:100%;min-width:560px;border-collapse:collapse;font-size:14px}.report th,.report td{border:1px solid #d8e2ee;padding:7px 9px;text-align:left;vertical-align:top}.report th{background:#e3edf9}.report tbody tr:nth-child(even){background:#f4f7fb}.report .rchart{border:1px solid #d8e2ee;padding:12px;margin:16px 0}.report figcaption{font-weight:650;margin-bottom:10px}.report .rb{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:8px 0;font-size:14px}.report .rb>div{grid-column:1/-1;background:#e8eef6;height:9px}.report .rb i{display:block;background:#236ba5;height:100%}
+@media print{#res{display:none!important}.report{border:0;padding:0}.report .rscroll{overflow:visible}.report table{min-width:0}.report tr,.report .rb{break-inside:avoid;page-break-inside:avoid}.report h4,.report h5{break-after:avoid}.report th,.report .rb i{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+<script>const SurveyReport=(()=>{
+const fmt=(n,p=1)=>Number(n).toFixed(p).replace('.',','), num=n=>new Intl.NumberFormat('uz-UZ').format(n);
+const h=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const pct=(x,n)=>n?fmt(x/n*100)+'%':'—';
+const groups=[
+ ['Texnik jihozlar va auditoriyalar',/jihoz|auditor|kompyuter|proyektor|laborator|elektron doska|texnik baza/],
+ ['Amaliyot va amaliy darslar',/amaliy|stajirovka|tajriba mash/],
+ ['Zamonaviy dars usullari',/interaktiv|innovats|metod|zamonaviy|texnolog|raqamli/],
+ ['Talabalar fikri va xizmatlar',/taklif|murojaat|rahbariyat|maslahat|xizmat|fikrini eshit/],
+ ['Tadbirlar, to‘garaklar va sport',/tadbir|sport|to.?garak|musobaq/],
+ ['Baholash va shaffoflik',/bahola|shaffof|apellats|imtihon|adolatl/],
+ ['Kutubxona, internet va resurslar',/kutubxona|internet|wi.fi|elektron baza|darslik/],
+ ['Oshxona va infratuzilma',/oshxona|yotoqxona|infratuzilm|sanitari|isitish|transport/]
+];
+function make(cfg,data,comments,date=new Date()){
+ const n=data.n||0, qlist=cfg.questions||[], closed=qlist.map((q,i)=>({...q,seq:i+1})).filter(q=>q.type!=='matn').map(q=>{
+ const values=q.options.map((_,i)=>Number(data.counts?.[q.id]?.[i])||0), total=values.reduce((a,x)=>a+x,0), k=values.length-1;
+ const score=q.type==='baho'&&total&&k>0?values.reduce((a,v,i)=>a+v*(1-i/k),0)/total*100:null;
+ return {...q,values,total,score,label:q.short||q.text};
+ });
+ const rank=closed.filter(q=>q.score!==null).sort((a,b)=>b.score-a.score);
+ const stamp=new Intl.DateTimeFormat('uz-UZ',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Tashkent'}).format(date);
+ const blocks=[], add=(type,text)=>blocks.push({type,text});
+ const table=(head,rows,widths)=>blocks.push({type:'table',head,rows,widths});
+ const chart=(rows,max,axis)=>{if(rows.length)blocks.push({type:'chart',rows,max,axis})};
+ add('h','1. Umumiy ma’lumot');
+ add('p',`So‘rovnomada ${num(n)} nafar respondent qatnashdi. Anketada ${closed.length} ta yopiq va ${qlist.length-closed.length} ta ochiq savol mavjud.`);
+ if(cfg.total>0)add('p',`Belgilangan jami ${num(cfg.total)} nafar kishiga nisbatan qatnashish ulushi ${pct(n,cfg.total)}.`);
+ if(!n)add('p','Hali javob kelmagan. Jadvalda faqat kelgan haqiqiy javoblar hisoblanadi.');
+ add('h','2. Yopiq savollar bo‘yicha umumiy natijalar');
+ const rates=closed.filter(q=>q.type==='baho'&&q.values.length===3);
+ if(rates.length)table(['Yo‘nalish','Jami','1-variant','2-variant','3-variant','Indeks'],rates.map(q=>[q.label,num(q.total),...q.values.map(v=>num(v)+' / '+pct(v,q.total)),q.score===null?'—':fmt(q.score)]),[.35,.10,.145,.145,.145,.115]);
+ const others=closed.filter(q=>!rates.includes(q));
+ if(others.length)table(['Savol','Javob varianti','Soni','Ulushi'],others.flatMap(q=>q.options.map((v,i)=>[q.label,v,num(q.values[i]),pct(q.values[i],q.total)])),[.43,.33,.12,.12]);
+ if(!closed.length)add('p','Bu so‘rovnomada yopiq savol yo‘q.');
+ if(rates.length)add('p','Jadval kataklarida javoblar soni va ulushi ko‘rsatilgan. Foizlar faqat o‘sha savolga berilgan javoblardan hisoblanadi.');
+ if(rank.length){
+ let top=rank[0],low=rank.at(-1);
+ add('p',rank.length===1?`«${top.label}» bo‘yicha indeks ${fmt(top.score)} ball.`:Math.abs(top.score-low.score)<1e-8?`Baholash savollarining indeksi teng: ${fmt(top.score)} ball.`:`Eng yuqori indeks «${top.label}» bo‘yicha ${fmt(top.score)} ball, eng past indeks «${low.label}» bo‘yicha ${fmt(low.score)} ball. Farq: ${fmt(top.score-low.score)} ball.`);
+ chart(rank.map(q=>[q.label,q.score,fmt(q.score)]),100,'Yo‘nalishlar indeksi (0–100)');
+ add('note','Indeks faqat baholash savollari uchun hisoblanadi: birinchi variant 100, oxirgisi 0 ball; oraliq variantlar teng qadamda. Uch variantda: 100, 50, 0.');
+ }
+ add('h','3. Savollar kesimida batafsil tahlil');
+ for(const q of closed){
+ add('sub',q.seq+'. '+q.text);
+ if(!q.total){add('p','Bu savolga hisobga olinadigan javob yo‘q.');continue}
+ const max=Math.max(...q.values), winners=q.options.filter((_,i)=>q.values[i]===max);
+ add('p',q.options.map((s,i)=>'«'+s+'»: '+num(q.values[i])+' nafar ('+pct(q.values[i],q.total)+')').join('; ')+'.');
+ add('p',winners.length===1?`Eng ko‘p tanlangan javob «${winners[0]}» (${pct(max,q.total)}).`:`Eng ko‘p tanlangan ${winners.length} ta variantning ulushi teng (${pct(max,q.total)} dan).`);
+ if(q.total<n)add('note',`${num(n-q.total)} ta ishtirokchining javobi bu savolning joriy variantlari bo‘yicha hisobga kirmadi.`);
+ }
+ add('h','4. Ochiq fikrlar tahlili');
+ const open=qlist.filter(q=>q.type==='matn');
+ if(!open.length)add('p','Bu so‘rovnomada ochiq savol yo‘q.');
+ for(const q of open){
+ const total=Number(data.texts?.[q.id])||0;
+ const subset=(comments||[]).filter(c=>c.q===q.id&&typeof c.text==='string'&&c.text.trim());
+ add('sub',q.text);
+ add('p',`Yozma javoblar soni: ${num(total)}.`+(subset.length<total?` Mavzular tahliliga mavjud ${num(subset.length)} ta yozma javob kiritildi.`:''));
+ if(!subset.length)continue;
+ const counts=groups.map(()=>0);let unmatched=0;
+ for(const c of subset){let hit=0;const t=c.text.toLowerCase().replace(/[’‘ʻʼ`]/g,"'");groups.forEach((g,i)=>{if(g[1].test(t)){counts[i]++;hit++}});if(!hit)unmatched++}
+ const rows=groups.map(([g],i)=>[g,counts[i],num(counts[i])]).filter(r=>r[1]>0).sort((a,b)=>b[1]-a[1]);
+ if(rows.length){
+ chart(rows,Math.max(1,rows[0][1]),'Yozma javoblarda uchragan mavzular');
+ rows.slice(0,3).forEach(([label,v])=>add('p',`«${label}» mavzusi ${num(v)} ta yozma javobda (${pct(v,subset.length)}) kalit so‘zlar orqali aniqlandi.`));
+ }else add('p','Tahlil qilingan yozma javoblarda belgilangan mavzularga mos kalit so‘z topilmadi.');
+ add('note',`Kalit so‘zlarga asoslangan guruhlash taxminiy. Bir javob bir nechta mavzuga kirishi mumkin. ${num(unmatched)} ta javob belgilangan mavzularga avtomatik moslanmadi. Asl yozma matnlar ulashiladigan PDFga kiritilmaydi.`);
+ }
+ add('h','5. Xulosa');
+ add('p',!n?'Hisobot xulosasi javoblar kelgach shakllanadi.':rank.length>1&&rank[0].score>rank.at(-1).score?`Keyingi tahlilda avvalo «${rank.at(-1).label}» yo‘nalishini ko‘rib chiqish mumkin. Natijalar qatnashgan respondentlarning javoblarini aks ettiradi, barcha talabalar nomidan xulosa bermaydi.`:'Natijalar qatnashgan respondentlarning javoblarini aks ettiradi. Javoblar soni va savol bo‘yicha ulushni birga hisobga olish tavsiya etiladi.');
+ return {title:cfg.title,stamp,blocks};
+}
+function html(m){
+return `<article class="report"><h3>${h(m.title)}: tahliliy hisobot</h3><p class="mut">${h(m.stamp)} · Toshkent vaqti</p>`+m.blocks.map(b=>{
+ if(b.type==='table')return `<div class="rscroll"><table><thead><tr>${b.head.map(x=>'<th scope="col">'+h(x)+'</th>').join('')}</tr></thead><tbody>${b.rows.map(row=>'<tr>'+row.map(x=>'<td>'+h(x)+'</td>').join('')+'</tr>').join('')}</tbody></table></div>`;
+ if(b.type==='chart')return `<figure class="rchart"><figcaption>${h(b.axis)}</figcaption>${b.rows.map(([l,x,v])=>`<div class="rb"><span>${h(l)}</span><strong>${h(v)}</strong><div aria-hidden="true"><i style="width:${x/b.max*100}%"></i></div></div>`).join('')}</figure>`;
+ const tag=b.type==='h'?'h4':b.type==='sub'?'h5':'p';return `<${tag}${b.type==='note'?' class="mut"':''}>${h(b.text)}</${tag}>`
+}).join('')+'</article>';
+}
+const chars={'€':128,'‘':145,'’':146,'“':147,'”':148,'–':150,'—':151,'…':133,'•':149,'ʻ':145,'ʼ':146,'№':35};
+const ascii=s=>Array.from(String(s??'').replace(/[\u0000-\u001f]/g,' ')).map(c=>c.codePointAt(0)<=255||chars[c]?c:c.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^\x20-\x7e]/g,'')||'?').join('');
+const hex=s=>Array.from(ascii(s),c=>(chars[c]||c.charCodeAt(0)).toString(16).padStart(2,'0')).join('');
+function pdf(m){
+ const W=595.28,H=841.89,L=47,R=548,B=780,body=R-L,pages=[];let y=0,c;
+ const ctx=typeof document==='undefined'?null:document.createElement('canvas').getContext('2d');
+ function wrap(s,w,size,bold=false){
+ const raw=ascii(s), measure=t=>{if(!ctx)return t.length*size*.53;ctx.font=`${bold?'bold ':''}${size}px "Times New Roman",serif`;return ctx.measureText(t).width*1.035};
+ const out=[];let line='';
+ for(let word of raw.split(/\s+/)){
+ if(line&&measure(line+' '+word)>w){out.push(line);line=''}
+ while(word&&measure(word)>w){let i=1;while(i<word.length&&measure(word.slice(0,i+1))<=w)i++;out.push(word.slice(0,i));word=word.slice(i)}
+ if(word)line+=(line?' ':'')+word;
+ }
+ if(line||!out.length)out.push(line);return out;
+ }
+ const point=x=>Number(x).toFixed(2);
+ function txt(t,x,yy,size=11,bold=false,color='0.09 0.11 0.16'){c.push(`BT /${bold?'F2':'F1'} ${size} Tf ${color} rg 1 0 0 1 ${point(x)} ${point(H-yy)} Tm <${hex(t)}> Tj ET`)}
+ function rect(x,yy,w,hh,color){c.push(`${color} rg ${point(x)} ${point(H-yy-hh)} ${point(w)} ${point(hh)} re f`)}
+ function line(x,yy,xx,yyy){c.push(`0.76 0.81 0.88 RG .5 w ${point(x)} ${point(H-yy)} m ${point(xx)} ${point(H-yyy)} l S`)}
+ function newPage(){c=[];pages.push(c);y=57;txt('SO‘ROVNOMA  /  TAHLILIY HISOBOT',L,36,9,true,'0.13 0.30 0.49');line(L,44,R,44);line(L,799,R,799);txt('Toshkent vaqti · '+m.stamp,L,814,9);txt(String(pages.length),R-15,814,9,true);}
+ const space=h=>{if(y+h>B)newPage()};
+ function para(t,size=11,bold=false,lead=15,gap=7){for(const s of wrap(t,body,size,bold)){space(lead);txt(s,L,y+size,size,bold);y+=lead}y+=gap;}
+ newPage();para(m.title,25,true,29,4);para('Natijalar bo‘yicha tahliliy hisobot',15,true,19,13);
+ for(const b of m.blocks){
+ if(b.type==='h'||b.type==='sub'){space(b.type==='h'?54:46);para(b.text,b.type==='h'?15:12,true,b.type==='h'?19:15,5)}
+ else if(b.type==='p'||b.type==='note'){para(b.text,b.type==='note'?9.5:11,false,b.type==='note'?13:15,7)}
+ else if(b.type==='table'){
+ const widths=b.widths.map(w=>w*body);
+ const rowLines=(row,bold)=>row.map((s,i)=>wrap(s,widths[i]-12,9,bold));
+ const rh=ls=>Math.max(...ls.map(l=>l.length))*12+10;
+ const heads=rowLines(b.head,true), hh=rh(heads);
+ function row(ls,i,bold){let x=L,hh=rh(ls);rect(L,y,body,hh,bold?'0.87 0.92 0.98':i%2?'0.96 0.97 0.99':'1 1 1');for(let j=0;j<ls.length;j++){line(x,y,x,y+hh);ls[j].forEach((s,k)=>txt(s,x+6,y+15+k*12,9,bold));x+=widths[j];}line(R,y,R,y+hh);line(L,y+hh,R,y+hh);y+=hh;}
+ space(hh+25);row(heads,0,true);
+ b.rows.forEach((r,i)=>{const ls=rowLines(r,false), max=Math.max(...ls.map(l=>l.length));for(let off=0;off<max;off+=42){const part=ls.map(l=>l.slice(off,off+42));if(y+rh(part)>B){newPage();row(heads,0,true)}row(part,i,false)}});
+ y+=12;
+ } else if(b.type==='chart'){
+ const gx=L+203,gw=body-240;
+ let first=true;
+ for(const [label,x,v] of b.rows){
+ const ls=wrap(label,184,9.5),rh=Math.max(20,ls.length*11+6);
+ if(first||y+rh+16>B){if(!first)newPage();space(20+rh+16);para(b.axis,11,true,15,4);first=false;}
+ ls.forEach((s,i)=>txt(s,L+3,y+11+i*11,9.5));rect(gx,y+2,gw,11,'0.91 0.94 0.97');if(x>0)rect(gx,y+2,gw*x/b.max,11,'0.13 0.40 0.64');txt(v,gx+gw+6,y+12,9.5,true);y+=rh;
+ }
+ txt('0',gx,y+8,8);txt(fmt(b.max,0),gx+gw-12,y+8,8);y+=20;
+ }
+ }
+ const objs=['','<< /Type /Catalog /Pages 2 0 R >>','', '<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman /Encoding /WinAnsiEncoding >>','<< /Type /Font /Subtype /Type1 /BaseFont /Times-Bold /Encoding /WinAnsiEncoding >>'];
+ const ids=[];for(const cmds of pages){const id=objs.length, stream=cmds.join('\n');ids.push(id);objs.push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${id+1} 0 R >>`,`<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`);}
+ objs[2]=`<< /Type /Pages /Count ${ids.length} /Kids [${ids.map(id=>id+' 0 R').join(' ')}] >>`;
+ let out='%PDF-1.4\n', offsets=[0];for(let i=1;i<objs.length;i++){offsets.push(out.length);out+=`${i} 0 obj\n${objs[i]}\nendobj\n`;}
+ const start=out.length;out+=`xref\n0 ${objs.length}\n0000000000 65535 f \n`+offsets.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<< /Size ${objs.length} /Root 1 0 R >>\nstartxref\n${start}\n%%EOF\n`;
+ return new Uint8Array(Array.from(out,x=>x.charCodeAt(0)));
+}
+return {make,html,pdf};
+})();
+if(typeof module!=='undefined'&&module.exports)module.exports=SurveyReport;
+</script>
 <script>{
 /* QR generator: QRCode for JavaScript, (c) 2009 Kazuhiko Arase, MIT */
 const QRC=(()=>{const M={'QR8bitByte':function(module,exports,require){var QRMode = require('./QRMode');
@@ -1293,7 +1435,7 @@ const surveyURL=id=>{const u=new URL(location.href);u.pathname=u.pathname.replac
 const lsKey=k=>'sv_'+(activeSurvey==='asosiy'?'':activeSurvey+'_')+k;
 const LS={get(k,d){try{return JSON.parse(localStorage.getItem(lsKey(k)))??d}catch{return d}},set(k,v){try{localStorage.setItem(lsKey(k),JSON.stringify(v))}catch{}}};
 const demo=!API_URL,PER=5,clone=x=>JSON.parse(JSON.stringify(x));
-let cfg=clone(DEF),data=null,ans=LS.get('draft',{}),step=0,view=demo&&!LS.get('rows',[]).length?1:0,pass='',authenticated=false,ed=null,comments=[],sending=false,loaded=demo;
+let cfg=clone(DEF),data=null,ans=LS.get('draft',{}),step=0,view=demo&&!LS.get('rows',[]).length?1:0,pass='',authenticated=false,reportModel=null,reportBytes=null,ed=null,comments=[],sending=false,loaded=demo;
 let dev=LS.get('dev','');if(!dev){dev=Date.now().toString(36)+Math.random().toString(36).slice(2,12);LS.set('dev',dev)}
 const fmt=(x,d=1)=>(+x).toFixed(d).replace('.',',').replace(/,0$/,''),num=x=>String(x).replace(/\B(?=(\d{3})+$)/g,' ');
 
@@ -1340,6 +1482,30 @@ async function next(){
 
 /* ---- natijalar ---- */
 function index(q,c){const n=c.reduce((a,b)=>a+b,0),k=c.length-1;return n&&k>0?c.reduce((s,v,i)=>s+v*(1-i/k),0)/n*100:null}
+function renderReport(conf=cfg,liveData=data,notes=comments){
+  if(!adminEntry||!authenticated||!liveData)return;
+  $('reportTools').hidden=false;$('reportStatus').textContent='';
+  reportModel=SurveyReport.make(conf,liveData,notes);
+  reportBytes=null;$('reportPreview').innerHTML=SurveyReport.html(reportModel);
+}
+function makeReportFile(){
+  if(!authenticated||!reportModel)return null;
+  if(!reportBytes)reportBytes=SurveyReport.pdf(reportModel);
+  return new File([reportBytes],'sorovnoma-tahliliy-hisobot.pdf',{type:'application/pdf'});
+}
+function downloadReport(file){
+ const u=URL.createObjectURL(file),a=document.createElement('a');
+ a.href=u;a.download=file.name;document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(u),60000);
+}
+$('reportDownload').onclick=()=>{try{const file=makeReportFile();if(file)downloadReport(file)}catch(e){$('reportStatus').textContent='PDF yaratilmadi. Qayta urinib ko‘ring.'}};
+$('reportShare').onclick=async()=>{
+ let file;try{file=makeReportFile();if(!file)return;
+ if(navigator.canShare?.({files:[file]})&&navigator.share){await navigator.share({files:[file],title:'So‘rovnoma tahliliy hisoboti'});return;}
+ }catch(e){if(e.name==='AbortError')return;}
+ if(file){downloadReport(file);$('reportStatus').textContent='PDF yuklab olindi. Uni telefoningizdan fayl sifatida ulashing.';}
+ else $('reportStatus').textContent='PDF yaratilmadi. Qayta urinib ko‘ring.';
+};
 function results(){
   $('natija').hidden=!(adminEntry&&authenticated);if($('natija').hidden)return;
   const C=view?DEF:cfg,D=view?SAMPLE:data,r=$('res');$('seg').hidden=!demo;$('s1').setAttribute('aria-pressed',!!view);$('s0').setAttribute('aria-pressed',!view);
@@ -1353,7 +1519,7 @@ function results(){
   +`<h3 style="font-size:20px">Har bir savolda nima tanlandi</h3><div class="gs">${ch.map(({q,c})=>{const n=c.reduce((a,b)=>a+b,0);return`<div class="q"><h3>${C.questions.indexOf(q)+1}. ${esc(q.text)}</h3><p class="mut">${num(n)} javob</p>${q.options.map((o,i)=>{const pc=n?c[i]/n*100:0,col=q.type!=='baho'||!i?'pos':i===q.options.length-1?'neg':'mid';return`<div class="op"><div><span>${esc(o)}</span><span><b>${fmt(pc)}%</b><em>${num(c[i]||0)} kishi</em></span></div><div class="t"><i style="width:${pc}%;background:var(--${col})"></i></div></div>`}).join('')}</div>`}).join('')}</div>`}
 $('s1').onclick=()=>{view=1;results()};$('s0').onclick=()=>{view=0;results()};
 async function refresh(){const b=$('ref');b.disabled=true;b.textContent='Yuklanmoqda…';try{const f=!loaded,o=JSON.stringify(cfg);take(await api('data'));if(f||o!==JSON.stringify(cfg))form()}catch(e){if(!loaded){$('form').innerHTML=`<p class="err">${esc(e.message)}</p>`;$('res').innerHTML=''}else $('upd').textContent=e.message}b.disabled=false;b.textContent='Yangilash'}
-$('ref').onclick=async()=>{if(!authenticated)return;const b=$('ref');b.disabled=true;try{const j=await api('admin',{pass});data=j.data;results()}catch(e){$('upd').textContent=e.message}finally{b.disabled=false}};if(window.self===window.top){$('prt').hidden=false;$('prt').onclick=()=>print()}
+$('ref').onclick=async()=>{if(!authenticated)return;const b=$('ref');b.disabled=true;try{const j=await api('admin',{pass});data=j.data;comments=j.comments||[];results();renderReport(j.config,j.data,comments)}catch(e){$('upd').textContent=e.message}finally{b.disabled=false}};if(window.self===window.top){$('prt').hidden=false;$('prt').onclick=()=>print()}
 
 /* ---- admin ---- */
 if(adminEntry){$('admin').hidden=false;requestAnimationFrame(()=>$('admin').scrollIntoView({block:'start'}));}
@@ -1365,7 +1531,7 @@ function opened(j){
     ans=LS.get('draft',{});step=0;view=0;$('qurl').value=surveyURL(activeSurvey);
   }
   surveyList=j.surveys||[];cfg=j.config;data=j.data;comments=j.comments||[];ed=clone(cfg);ed.showResults=false;
-  authenticated=true;$('adminnav').hidden=false;$('qr').hidden=false;$('login').hidden=true;$('panel').hidden=false;head();results();form();panel();
+  authenticated=true;$('adminnav').hidden=false;$('qr').hidden=false;$('login').hidden=true;$('panel').hidden=false;head();results();renderReport();form();panel();
 }
 const managerMarkup=()=>demo?'':`<h3>Mening so‘rovnomalarim</h3>
   <div class="two"><label>So‘rovnomani tanlang<select id="survey_pick">${surveyList.map(x=>`<option value="${esc(x.id)}" ${x.id===activeSurvey?'selected':''}>${esc(x.title)} · ${x.open?'ochiq':'yopiq'}</option>`).join('')}</select></label>
